@@ -1,7 +1,10 @@
 :root {
-  --ink: #16100a;
-  --paper: #fffdf8;
-  --ground: #d8c9a8;
+  --night: #0d0d0f;
+  --night-panel: #161616;
+  --silver: #f4eee4;
+  --silver-dim: #d8d4c8;
+  --rose: #6e6a64;
+  --seal: #c43333;
   --serif: Palatino, "Palatino Linotype", "Iowan Old Style", "Times New Roman", Times, serif;
   --sans: ui-sans-serif, system-ui, sans-serif;
 }
@@ -10,71 +13,80 @@
 
 html, body {
   margin: 0;
-  background: var(--ground);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--silver);
   font-family: var(--serif);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 22% 0%, rgba(255, 236, 214, 0.08), transparent 42%),
+    radial-gradient(ellipse at 80% 100%, rgba(0, 0, 0, 0.5), transparent 50%);
+  min-height: 100dvh;
 }
 
 .page {
   min-height: 100dvh;
   max-width: 40rem;
   margin: 0 auto;
-  background: var(--paper);
-  padding: 2.25rem 1.5rem 4rem;
+  padding: 2.5rem 1.4rem 4.5rem;
 }
 
 @media (min-width: 40rem) {
   .page {
-    margin: 1.5rem auto;
-    min-height: calc(100dvh - 3rem);
-    padding: 3.5rem 3rem 4.5rem;
-    box-shadow: 0 0 0 1px #8a7a5a;
+    padding: 4rem 3rem 5rem;
   }
 }
 
 .kicker {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.7rem;
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 400;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   text-align: center;
+  color: var(--rose);
 }
 
 .rule {
   display: block;
-  width: 2.5rem;
+  width: 2.25rem;
   height: 1px;
   margin: 0 auto 2rem;
-  background: var(--ink);
+  background: var(--silver);
+  opacity: 0.35;
 }
 
 .dateline {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  color: #9a9488;
 }
 
 .gift {
-  margin: 0 0 1.5rem;
-  font-size: 1.7rem;
+  margin: 0 0 1.6rem;
+  font-size: 1.85rem;
   font-weight: 400;
+  font-style: italic;
   line-height: 1.25;
+  letter-spacing: 0.01em;
 }
 
 .page p {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.15rem;
   font-size: 1.12rem;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .note p {
   font-style: italic;
+  color: #b0aaa0;
 }
 
 .note .gift {
-  font-style: normal;
+  color: var(--silver);
 }
 
 .page p:last-of-type {
@@ -82,16 +94,32 @@ html, body {
 }
 
 .page a {
-  color: inherit;
+  color: var(--silver);
   text-underline-offset: 0.18em;
+}
+
+.page a:focus-visible {
+  outline: 1px solid var(--silver);
+  outline-offset: 3px;
 }
 
 .next {
   display: inline-block;
-  margin-top: 2.25rem;
+  margin-top: 2.4rem;
   font-style: italic;
+  color: var(--silver-dim);
 }
 
-.next:hover {
-  text-decoration-thickness: 2px;
+.seal {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 3rem 0 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 210, 190, 0.45) 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 46%, #c43333 0 36%, #7a1416 52%, #4e0c0e 68%, #6e6a64 69% 80%, #4e0c0e 81%);
+  box-shadow:
+    0 2px 0 #2a0708,
+    inset 0 1px 2px rgba(255, 220, 200, 0.3);
 }
