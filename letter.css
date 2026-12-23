@@ -1,0 +1,97 @@
+:root {
+  --ink: #16100a;
+  --paper: #fffdf8;
+  --ground: #d8c9a8;
+  --serif: Palatino, "Palatino Linotype", "Iowan Old Style", "Times New Roman", Times, serif;
+  --sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.page {
+  min-height: 100dvh;
+  max-width: 40rem;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 2.25rem 1.5rem 4rem;
+}
+
+@media (min-width: 40rem) {
+  .page {
+    margin: 1.5rem auto;
+    min-height: calc(100dvh - 3rem);
+    padding: 3.5rem 3rem 4.5rem;
+    box-shadow: 0 0 0 1px #8a7a5a;
+  }
+}
+
+.kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.rule {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin: 0 auto 2rem;
+  background: var(--ink);
+}
+
+.dateline {
+  margin: 0 0 1.75rem;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.gift {
+  margin: 0 0 1.5rem;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.page p {
+  margin: 0 0 1.1rem;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.note p {
+  font-style: italic;
+}
+
+.note .gift {
+  font-style: normal;
+}
+
+.page p:last-of-type {
+  margin-bottom: 0;
+}
+
+.page a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+.next {
+  display: inline-block;
+  margin-top: 2.25rem;
+  font-style: italic;
+}
+
+.next:hover {
+  text-decoration-thickness: 2px;
+}
